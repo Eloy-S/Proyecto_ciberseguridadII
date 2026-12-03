@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Sistema de Tickets{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <a class="marca" href="{{ url_for('index') }}">Sistema de Tickets</a>
+  <nav>
+    {% if yo %}
+      {% if puede('casos:leer', 'casos:leer_propios') %}<a href="{{ url_for('casos') }}">Casos</a>{% endif %}
+      {% if puede('casos:escribir', 'casos:escribir_propios') %}<a href="{{ url_for('caso_nuevo') }}">Nuevo caso</a>{% endif %}
+      {% if puede('estadisticas:leer', 'estadisticas:leer_propios', 'estadisticas:leer_publicos') %}<a href="{{ url_for('estadisticas_pagina') }}">Estadísticas</a>{% endif %}
+      {% if puede('usuarios:leer', 'usuarios:admin') %}<a href="{{ url_for('usuarios') }}">Usuarios</a>{% endif %}
+      {% if puede('auditoria:leer') %}<a href="{{ url_for('auditoria') }}">Auditoría</a>{% endif %}
+      {% if puede('config:admin') %}<a href="{{ url_for('config_pagina') }}">Configuración</a>{% endif %}
+    {% endif %}
+  </nav>
+  <div class="sesion">
+    {% if yo %}
+      <span>{{ yo.nombre }} · <small>{{ yo.roles|join(', ') }}</small></span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    {% else %}
+      <a class="boton" href="{{ url_for('login') }}">Iniciar sesión</a>
+    {% endif %}
+  </div>
+</header>
+<main>{% block contenido %}{% endblock %}</main>
+</body>
+</html>

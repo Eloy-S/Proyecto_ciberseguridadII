@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Usuarios <small>(han iniciado sesión en la aplicación)</small></h1>
+<table>
+  <thead><tr><th>Usuario</th><th>Nombre</th><th>Email</th><th>Roles</th><th>Último acceso</th></tr></thead>
+  <tbody>
+  {% for u in filas %}
+    <tr><td>{{ u.usuario }}</td><td>{{ u.nombre }}</td><td>{{ u.email }}</td><td>{{ u.roles }}</td><td>{{ u.ultimo_acceso }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Configuración del sistema</h1>
+<form method="post" class="formulario">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  {% for k, v in cfg.items() %}
+  <label>{{ k }} <input name="{{ k }}" value="{{ v }}" maxlength="100"></label>
+  {% endfor %}
+  <button type="submit">Guardar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Caso #{{ caso.id }} · {{ caso.titulo }}</h1>
+<p class="meta">Estado: <b>{{ caso.estado }}</b> · Prioridad: <b>{{ caso.prioridad }}</b> ·
+   Creador: {{ caso.creador }} · Asignado: {{ caso.asignado or '—' }} · Actualizado: {{ caso.actualizado }}</p>
+<p class="descripcion">{{ caso.descripcion }}</p>
+
+{% if puede('casos:escribir') %}
+<h2>Actualizar</h2>
+<form method="post" action="{{ url_for('caso_actualizar', cid=caso.id) }}" class="formulario">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <label>Título <input name="titulo" value="{{ caso.titulo }}" minlength="3" maxlength="120"></label>
+  <label>Descripción <textarea name="descripcion" maxlength="2000" rows="4">{{ caso.descripcion }}</textarea></label>
+  <label>Estado
+    <select name="estado">{% for e in estados %}<option value="{{ e }}" {{ 'selected' if e == caso.estado }}>{{ e }}</option>{% endfor %}</select>
+  </label>
+  <label>Prioridad
+    <select name="prioridad">{% for p in prioridades %}<option value="{{ p }}" {{ 'selected' if p == caso.prioridad }}>{{ p }}</option>{% endfor %}</select>
+  </label>
+  <label>Asignado a (apellido.nombre) <input name="asignado" value="{{ caso.asignado or '' }}" pattern="[a-z0-9.]{1,50}"></label>
+  <button type="submit">Guardar</button>
+</form>
+{% elif puede('casos:escribir_propios') and caso.creador_sub == yo.sub and caso.estado == 'abierto' %}
+<h2>Editar mi caso</h2>
+<form method="post" action="{{ url_for('caso_actualizar', cid=caso.id) }}" class="formulario">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <label>Título <input name="titulo" value="{{ caso.titulo }}" minlength="3" maxlength="120"></label>
+  <label>Descripción <textarea name="descripcion" maxlength="2000" rows="4">{{ caso.descripcion }}</textarea></label>
+  <button type="submit">Guardar</button>
+</form>
+{% endif %}
+
+{% if puede('casos:borrar') %}
+<form method="post" action="{{ url_for('caso_borrar', cid=caso.id) }}" class="peligro">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <button type="submit">Borrar caso</button>
+</form>
+{% endif %}
+
+<h2>Comentarios</h2>
+{% for m in coms %}
+  <div class="comentario">
+    <b>{{ m.autor }}</b> <small>{{ m.creado }}</small>
+    {% if puede('comentarios:borrar') %}
+    <form method="post" action="{{ url_for('comentario_borrar', mid=m.id) }}" class="en-linea">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <button type="submit">Borrar</button>
+    </form>
+    {% endif %}
+    <p>{{ m.texto }}</p>
+  </div>
+{% else %}
+  <p>Sin comentarios.</p>
+{% endfor %}
+
+{% if puede('comentarios:escribir', 'comentarios:escribir_propios') %}
+<form method="post" action="{{ url_for('caso_comentar', cid=caso.id) }}" class="formulario">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <label>Nuevo comentario <textarea name="texto" required maxlength="1000" rows="3"></textarea></label>
+  <button type="submit">Comentar</button>
+</form>
+{% endif %}
+{% endblock %}

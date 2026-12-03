@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Auditoría <small>(últimos 200 eventos)</small></h1>
+<table>
+  <thead><tr><th>Fecha (UTC)</th><th>Usuario</th><th>Acción</th><th>Recurso</th><th>Resultado</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr><td>{{ f.ts }}</td><td>{{ f.usuario }}</td><td>{{ f.accion }}</td><td>{{ f.recurso }}</td><td>{{ f.resultado }}</td><td>{{ f.ip }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Nuevo caso</h1>
+<form method="post" class="formulario">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <label>Título <input name="titulo" required minlength="3" maxlength="120"></label>
+  <label>Descripción <textarea name="descripcion" required maxlength="2000" rows="6"></textarea></label>
+  {% if puede('casos:escribir') %}
+  <label>Prioridad
+    <select name="prioridad">
+      {% for p in prioridades %}<option value="{{ p }}" {{ 'selected' if p == 'media' }}>{{ p }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <button type="submit">Crear</button>
+</form>
+{% endblock %}

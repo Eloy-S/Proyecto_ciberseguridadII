@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Casos</h1>
+{% if not casos %}<p>No hay casos para mostrar.</p>{% else %}
+<table>
+  <thead><tr><th>#</th><th>Título</th><th>Estado</th><th>Prioridad</th><th>Creador</th><th>Asignado</th><th>Actualizado</th></tr></thead>
+  <tbody>
+  {% for c in casos %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td><a href="{{ url_for('caso', cid=c.id) }}">{{ c.titulo }}</a></td>
+      <td>{{ c.estado }}</td><td>{{ c.prioridad }}</td><td>{{ c.creador }}</td>
+      <td>{{ c.asignado or '—' }}</td><td>{{ c.actualizado }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

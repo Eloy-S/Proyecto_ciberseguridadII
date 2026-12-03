@@ -1,0 +1,16 @@
+SECRET_KEY=tu_clave_segura_de_mas_de_32_caracteres
+PUBLIC_URL=https://localhost:5000
+
+OIDC_METADATA_URL=https://keycloak.proyecto.lan:8443/realms/proyecto-accesos/.well-known/openid-configuration
+OIDC_CLIENT_ID=cli-tickets-dev
+OIDC_CLIENT_SECRET=tu_client_secret_si_es_confidencial
+API_AUDIENCE=cli-tickets-dev
+
+DB_PATH=tickets.db
+APP_HOST=0.0.0.0
+APP_PORT=5000
+
+TLS_CERT=certs/app.pem
+TLS_KEY=certs/app-key.pem
+REQUESTS_CA_BUNDLE=certs/rootCA.pem
+SSL_CERT_FILE=certs/rootCA.pem

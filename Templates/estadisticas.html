@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Estadísticas <small>({{ s.alcance }})</small></h1>
+<p>Total de casos: <b>{{ s.total }}</b> · Resueltos/cerrados: <b>{{ s.resueltos }}</b></p>
+{% if s.por_estado %}
+<div class="columnas">
+  <table><caption>Por estado</caption>
+    {% for k, v in s.por_estado.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+  </table>
+  <table><caption>Por prioridad</caption>
+    {% for k, v in s.por_prioridad.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}
