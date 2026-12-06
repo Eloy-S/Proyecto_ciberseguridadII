@@ -5,22 +5,25 @@ Aplicación web desarrollada como parte del proyecto académico **Ciberseguridad
 El sistema utiliza **Flask** como framework web, **Keycloak** como proveedor de identidad (Identity Provider), **OpenID Connect (OIDC)** para la autenticación y un modelo **Role-Based Access Control (RBAC)** para administrar los permisos de los usuarios.
 
 ---
-## Tecnologías
+## Tecnologías utilizadas
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">
-&#x20; \<img src="[https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-000000?style=for-the-badge\&logo=flask\&logoColor=white)" alt="Flask">
-&#x20; \<img src="[https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)" alt="SQLite">
-&#x20; \<img src="[https://img.shields.io/badge/Keycloak-4D4D4D?style=for-the-badge&logo=keycloak&logoColor=white](https://img.shields.io/badge/Keycloak-4D4D4D?style=for-the-badge\&logo=keycloak\&logoColor=white)" alt="Keycloak">
-&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" alt="HTML5">
-&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" alt="CSS3">
-&#x20; \<img src="[https://img.shields.io/badge/OAuth%202.0-EB5424?style=for-the-badge&logo=auth0&logoColor=white](https://img.shields.io/badge/OAuth%202.0-EB5424?style=for-the-badge\&logo=auth0\&logoColor=white)" alt="OAuth 2.0">
-&#x20; \<img src="[https://img.shields.io/badge/OpenID%20Connect-F78C40?style=for-the-badge&logo=openid&logoColor=white](https://img.shields.io/badge/OpenID%20Connect-F78C40?style=for-the-badge\&logo=openid\&logoColor=white)" alt="OpenID Connect">
-&#x20; \<img src="[https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white](https://img.shields.io/badge/JWT-000000?style=for-the-badge\&logo=jsonwebtokens\&logoColor=white)" alt="JWT">
-&#x20; \<img src="[https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge\&logo=linux\&logoColor=black)" alt="Linux">
-\</p>
-badge\&logo=linux\&logoColor=black)" alt="Linux"> \</p>
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?style=for-the-badge&logo=keycloak&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![OAuth 2.0](https://img.shields.io/badge/OAuth_2.0-EB5424?style=for-the-badge&logo=auth0&logoColor=white)
+![OpenID Connect](https://img.shields.io/badge/OpenID_Connect-F78C40?style=for-the-badge&logo=openid&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
+### Librerías y componentes
+
+![Authlib](https://img.shields.io/badge/Authlib-OAuth%2FOIDC-blue?style=flat-square)
+![Requests](https://img.shields.io/badge/Requests-HTTP-green?style=flat-square)
+![Cryptography](https://img.shields.io/badge/Cryptography-Python-orange?style=flat-square)
+![python--dotenv](https://img.shields.io/badge/python--dotenv-Environment-lightgrey?style=flat-square)
 
 
 ## Objetivo del proyecto
